@@ -1,0 +1,15 @@
+# Dashboard provider: loads every JSON file in ./json at start.
+#
+# To write (apiVersion: 1, providers:): one provider of type file whose
+# path is where ./json is mounted inside the container, folder "CIUK".
+#
+# Make the dashboard in the UI, export it as JSON from the dashboard's
+# export menu (leave the option for sharing with another instance off),
+# save it as json/ciuk.json, and make sure its "tags" include "ciuk".
+# verify.sh needs at least 4 panels whose titles mention cpu, mem, disk
+# and ssh.
+#
+# Docs: https://grafana.com/docs/grafana/latest/administration/provisioning/#dashboards
+
+apiVersion: 1
+providers: []

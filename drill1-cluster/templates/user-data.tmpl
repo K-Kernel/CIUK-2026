@@ -1,0 +1,14 @@
+#cloud-config
+# cloud-init user-data template for every VM. 02-vms.sh fills the
+# ${...} placeholders per node (envsubst or sed) and passes the result to
+# virt-install --cloud-init user-data=<file>.
+#
+# Fill in (see https://cloudinit.readthedocs.io/en/latest/reference/modules.html):
+#   - hostname and fqdn: ${NODE_NAME}
+#   - root's authorised key: ${ROOT_PUBKEY} (from the bare server)
+#   - timezone: Europe/London
+#   - packages: chrony, plus anything every node needs
+#   - write_files or runcmd: /etc/hosts entries for every node, chrony
+#     pointing at HEAD (or a public pool), firewall and SELinux choices
+#
+# Keep secrets out of this file: it is committed.

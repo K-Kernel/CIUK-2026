@@ -1,0 +1,13 @@
+# Grafana data sources, provisioned at start.
+#
+# To write (apiVersion: 1, datasources:):
+#   - Prometheus, type prometheus, fixed uid, url as seen from the Grafana
+#     container (the compose service name), isDefault: true
+#   - Loki, type loki, fixed uid, url as seen from the Grafana container
+#
+# Fixed uids let the dashboard and alert rule JSON refer to them.
+#
+# Docs: https://grafana.com/docs/grafana/latest/administration/provisioning/#data-sources
+
+apiVersion: 1
+datasources: []

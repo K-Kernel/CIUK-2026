@@ -1,0 +1,15 @@
+# Prometheus config, mounted at /etc/prometheus/prometheus.yml.
+#
+# To write:
+#   global: scrape_interval of 15s
+#   scrape_configs:
+#     - job "prometheus": itself
+#     - job "node": node_exporter on port 9100 of every host in HOSTS
+#     - optional: loki (:3100/metrics), grafana (:3000/metrics),
+#       alloy (:12345/metrics on each host)
+#
+# Prometheus runs in a container, where "localhost" is the container
+# itself. Use host names or IPs the container can reach, and the compose
+# service names for the other containers.
+
+scrape_configs: []

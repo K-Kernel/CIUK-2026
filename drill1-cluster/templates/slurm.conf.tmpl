@@ -1,0 +1,21 @@
+# slurm.conf template. 04-munge-slurm.sh fills the ${...} placeholders
+# and installs the same file on every node.
+#
+# Write each line yourself and check it against `man slurm.conf`. The
+# configurator at https://slurm.schedmd.com/configurator.html produces a
+# starting file; keep only the lines you can explain to a judge.
+#
+# Lines this cluster needs, values to decide:
+#   ClusterName
+#   SlurmctldHost              ${HEAD}
+#   AuthType                   munge
+#   SlurmUser
+#   StateSaveLocation, SlurmdSpoolDir (directories must exist, right owner)
+#   SlurmctldLogFile, SlurmdLogFile
+#   ProctrackType, TaskPlugin  (cgroup based; needs cgroup.conf)
+#   SelectType, SelectTypeParameters  (cons_tres, cores and memory)
+#   MpiDefault                 (check `srun --mpi=list`)
+#   ReturnToService            (decide how a node comes back after a reboot)
+#   NodeName lines             paste from `slurmd -C` on a compute node
+#   PartitionName=${PARTITION} Nodes=... Default=YES MaxTime=... State=UP
+#   Stretch: AccountingStorageType and friends, once slurmdbd runs

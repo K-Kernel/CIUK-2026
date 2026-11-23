@@ -1,0 +1,8 @@
+# Loki config, mounted into the loki container.
+#
+# Start from the single-binary local config in the Loki docs (filesystem
+# storage, tsdb schema, auth_enabled: false) and keep only lines you can
+# explain. Add retention if the brief asks for it (the compactor does the
+# deleting).
+#
+# Docs: https://grafana.com/docs/loki/latest/configure/examples/

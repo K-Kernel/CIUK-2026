@@ -1,0 +1,18 @@
+# Alert rule, contact point and notification policy, provisioned at start.
+#
+# Fastest route: build all three in the UI, export them (the alert rule,
+# contact point and notification policy pages each have an export option),
+# paste the YAML here, then restart Grafana and check they load.
+#
+# Requirements (docs/20-drill-monitoring.md, M5):
+#   - rule title contains "SSH"; a Loki metric query counting failed-login
+#     lines from {job="sshd"} over 5 minutes; fires above 3
+#   - noDataState OK: with no failed logins the query returns no data
+#   - contact point of type slack, discord or webhook, its URL written as
+#     $WEBHOOK_URL so the secret stays in monitor.env
+#   - the default policy (or a route matching the rule's labels) sends to
+#     that contact point
+#
+# Docs: https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/
+
+apiVersion: 1

@@ -1,0 +1,16 @@
+// Grafana Alloy config for every host: the systemd journal to Loki.
+// 30-alloy.sh copies it to /etc/alloy/config.alloy.
+//
+// Components to write (reference:
+// https://grafana.com/docs/alloy/latest/reference/components/):
+//   loki.relabel     keep the unit as a label (from __journal__systemd_unit)
+//                    and set job="sshd" for sshd.service (ssh.service on
+//                    Ubuntu); give the other units a job label too
+//   loki.source.journal
+//                    reads the journal, applies the relabel rules above,
+//                    forwards to loki.write; add a host label
+//                    (constants.hostname)
+//   loki.write       endpoint http://<MON_HOST>:3100/loki/api/v1/push
+//
+// Check it with `alloy fmt` before copying it out, and look at the Alloy
+// UI on port 12345 when logs do not arrive.

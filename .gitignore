@@ -1,0 +1,25 @@
+# Local settings and secrets: never commit these
+inventory.env
+monitor.env
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets/
+
+# VM images, container images, job output, review zips
+*.qcow2
+*.img
+*.iso
+*.sif
+*.out
+*.err
+review.zip
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+__pycache__/

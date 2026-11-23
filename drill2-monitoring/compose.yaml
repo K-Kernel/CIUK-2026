@@ -1,0 +1,19 @@
+# Monitoring stack for drill 2, run on MON_HOST:
+#   docker compose --env-file monitor.env up -d
+#
+# To write, one service each:
+#   prometheus  pinned image tag; ./prometheus/prometheus.yml mounted at
+#               /etc/prometheus/prometheus.yml; a named volume for data;
+#               port 9090 bound to 127.0.0.1 unless the brief wants it open
+#   loki        pinned image tag; ./loki/loki.yaml mounted and passed with
+#               -config.file; a named volume for data; port 3100 open to
+#               the hosts that ship logs (Alloy pushes to it)
+#   grafana     pinned image tag; ./grafana/provisioning mounted at
+#               /etc/grafana/provisioning; admin password and WEBHOOK_URL
+#               from the env file; a named volume for /var/lib/grafana;
+#               port 3000
+#
+# Pin versions (no :latest) so a run next week behaves like this one.
+# Write down the versions you tested in the drill log.
+
+services: {}
